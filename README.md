@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -625,7 +625,8 @@
             id="ytFrame"
             src=""
             title="YouTube song player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
           ></iframe>
         </div>
@@ -760,104 +761,116 @@
     document.getElementById('heroCat').addEventListener('click', () => showScreen('screen-menu'));
 
     // 3. Realistic Flowers Carousel Data & Logic
-    // Replace `imageUrl` with your own photo paths (e.g., './tulips.jpg') if hosting locally.
+    // Optional: set `imageUrl` to a local image file (e.g., './tulips.jpg') to use a real photo.
     const flowers = [
       {
         name: 'Tulips',
         caption: 'These white tulips make me think of your genuine soul',
-        imageUrl: 'image_generation_content/5698951675269545070',
-        fallbackSvg: `
+        imageUrl: '',
+        artworkSvg: `
           <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="tulipBg" cx="50%" cy="45%" r="65%">
-                <stop offset="0%" stop-color="#c96d77"/>
-                <stop offset="100%" stop-color="#8c3d46"/>
+              <radialGradient id="tulipBg" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#cf737d"/>
+                <stop offset="100%" stop-color="#873a43"/>
               </radialGradient>
               <linearGradient id="whitePetal" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="65%" stop-color="#f7ecee"/>
-                <stop offset="100%" stop-color="#dec4c9"/>
+                <stop offset="65%" stop-color="#f7eaec"/>
+                <stop offset="100%" stop-color="#d7bcc2"/>
               </linearGradient>
               <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#3f6b47"/>
-                <stop offset="50%" stop-color="#68996e"/>
-                <stop offset="100%" stop-color="#2e5235"/>
+                <stop offset="0%" stop-color="#3a6642"/>
+                <stop offset="50%" stop-color="#6ca174"/>
+                <stop offset="100%" stop-color="#2b4e31"/>
               </linearGradient>
             </defs>
             <rect width="240" height="240" fill="url(#tulipBg)"/>
-            <path d="M120 115 C118 160 116 195 114 235" stroke="url(#stemGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <path d="M82 126 C86 168 92 200 96 235" stroke="url(#stemGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M158 124 C150 166 140 200 134 235" stroke="url(#stemGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M116 185 C86 165 62 175 48 205 C78 205 102 198 116 185 Z" fill="#54825b"/>
-            <path d="M120 175 C152 155 178 166 192 196 C162 196 136 188 120 175 Z" fill="#46704d"/>
-            <path d="M120 52 C142 66 150 96 138 120 C126 126 114 126 102 120 C90 96 98 66 120 52 Z" fill="url(#whitePetal)"/>
-            <path d="M120 52 C128 74 128 100 120 122 C112 100 112 74 120 52 Z" fill="#fffefe" opacity="0.85"/>
-            <path d="M82 68 C100 80 106 104 96 126 C85 131 74 130 64 124 C56 102 64 78 82 68 Z" fill="url(#whitePetal)"/>
-            <path d="M158 66 C176 78 182 102 172 124 C161 129 150 128 140 122 C132 100 140 76 158 66 Z" fill="url(#whitePetal)"/>
+            <ellipse cx="120" cy="212" rx="66" ry="14" fill="#5c2128" opacity="0.45"/>
+            <path d="M120 112 C118 158 116 192 115 220" stroke="url(#stemGrad)" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+            <path d="M80 124 C84 166 90 196 94 220" stroke="url(#stemGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M160 122 C152 164 142 196 136 220" stroke="url(#stemGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M116 184 C84 162 58 174 44 205 C76 206 102 198 116 184 Z" fill="#54855c"/>
+            <path d="M120 174 C154 152 180 164 196 196 C164 197 136 188 120 174 Z" fill="#436e4a"/>
+            <!-- Center White Tulip -->
+            <path d="M120 46 C144 62 152 94 140 120 C127 127 113 127 100 120 C88 94 96 62 120 46 Z" fill="url(#whitePetal)"/>
+            <path d="M120 46 C130 70 130 98 120 123 C110 98 110 70 120 46 Z" fill="#ffffff" opacity="0.88"/>
+            <!-- Left White Tulip -->
+            <path d="M80 64 C100 78 106 104 95 127 C84 132 72 131 62 124 C53 101 61 75 80 64 Z" fill="url(#whitePetal)"/>
+            <!-- Right White Tulip -->
+            <path d="M160 62 C180 76 186 102 175 125 C164 130 152 129 142 122 C133 99 141 73 160 62 Z" fill="url(#whitePetal)"/>
           </svg>
         `
       },
       {
         name: 'Roses',
         caption: 'Red roses show how deeply I love you',
-        imageUrl: 'image_generation_content/16335574804206881734',
-        fallbackSvg: `
+        imageUrl: '',
+        artworkSvg: `
           <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="roseBg" cx="50%" cy="45%" r="65%">
-                <stop offset="0%" stop-color="#c96d77"/>
-                <stop offset="100%" stop-color="#8c3d46"/>
+              <radialGradient id="roseBg" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#cf737d"/>
+                <stop offset="100%" stop-color="#873a43"/>
               </radialGradient>
-              <radialGradient id="crimsonPetal" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ff2e4c"/>
-                <stop offset="55%" stop-color="#b80f28"/>
-                <stop offset="100%" stop-color="#610412"/>
+              <radialGradient id="crimsonPetal" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ff3352"/>
+                <stop offset="55%" stop-color="#b80d26"/>
+                <stop offset="100%" stop-color="#5c0310"/>
               </radialGradient>
             </defs>
             <rect width="240" height="240" fill="url(#roseBg)"/>
-            <path d="M120 120 L118 235" stroke="#365c3b" stroke-width="7" stroke-linecap="round"/>
-            <path d="M84 132 L92 235" stroke="#2d4f31" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M156 130 L146 235" stroke="#2d4f31" stroke-width="5.5" stroke-linecap="round"/>
-            <ellipse cx="86" cy="176" rx="24" ry="11" transform="rotate(-24 86 176)" fill="#4b7851"/>
-            <ellipse cx="154" cy="174" rx="24" ry="11" transform="rotate(24 154 174)" fill="#3f6644"/>
-            <circle cx="120" cy="94" r="38" fill="url(#crimsonPetal)"/>
-            <circle cx="84" cy="112" r="28" fill="url(#crimsonPetal)"/>
-            <circle cx="156" cy="110" r="28" fill="url(#crimsonPetal)"/>
-            <path d="M102 86 C112 72 128 72 138 86 C142 102 130 114 120 114 C110 114 98 102 102 86 Z" fill="#d91633"/>
-            <path d="M111 88 C117 80 123 80 129 88 C130 98 124 104 120 104 C116 104 110 98 111 88 Z" fill="#850719"/>
+            <ellipse cx="120" cy="214" rx="64" ry="13" fill="#5c2128" opacity="0.45"/>
+            <path d="M120 116 L118 220" stroke="#365e3c" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M82 130 L92 220" stroke="#2c4e31" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M158 128 L146 220" stroke="#2c4e31" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="82" cy="176" rx="25" ry="11.5" transform="rotate(-24 82 176)" fill="#4c7a52"/>
+            <ellipse cx="158" cy="174" rx="25" ry="11.5" transform="rotate(24 158 174)" fill="#3d6642"/>
+            <!-- Main Rose -->
+            <circle cx="120" cy="90" r="40" fill="url(#crimsonPetal)"/>
+            <path d="M98 82 C110 66 130 66 142 82 C146 100 132 114 120 114 C108 114 94 100 98 82 Z" fill="#df1634"/>
+            <path d="M109 84 C116 75 124 75 131 84 C133 96 125 103 120 103 C115 103 107 96 109 84 Z" fill="#7d0617"/>
+            <!-- Side Roses -->
+            <circle cx="80" cy="110" r="29" fill="url(#crimsonPetal)"/>
+            <path d="M66 104 C74 94 86 94 94 104 C96 115 87 123 80 123 C73 123 64 115 66 104 Z" fill="#c9122d"/>
+            <circle cx="160" cy="108" r="29" fill="url(#crimsonPetal)"/>
+            <path d="M146 102 C154 92 166 92 174 102 C176 113 167 121 160 121 C153 121 144 113 146 102 Z" fill="#c9122d"/>
           </svg>
         `
       },
       {
         name: 'Delphiniums',
         caption: 'Delphiniums match your bright, unforgettable energy. Just a little reminder of how much you mean to me',
-        imageUrl: 'image_generation_content/4679025901075235963',
-        fallbackSvg: `
+        imageUrl: '',
+        artworkSvg: `
           <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="delphBg" cx="50%" cy="45%" r="65%">
-                <stop offset="0%" stop-color="#c96d77"/>
-                <stop offset="100%" stop-color="#8c3d46"/>
+              <radialGradient id="delphBg" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#cf737d"/>
+                <stop offset="100%" stop-color="#873a43"/>
               </radialGradient>
-              <radialGradient id="pinkBloom" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ff85b3"/>
-                <stop offset="65%" stop-color="#e62e73"/>
-                <stop offset="100%" stop-color="#991144"/>
+              <radialGradient id="pinkBloom" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ff8ab6"/>
+                <stop offset="65%" stop-color="#e82a72"/>
+                <stop offset="100%" stop-color="#940e40"/>
               </radialGradient>
             </defs>
             <rect width="240" height="240" fill="url(#delphBg)"/>
-            <path d="M120 42 C118 105 116 170 115 235" stroke="#47734c" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <path d="M116 176 C86 160 64 172 52 198 C80 198 102 190 116 176 Z" fill="#598a5f"/>
-            <path d="M118 152 C148 136 170 148 182 174 C154 174 132 166 118 152 Z" fill="#47734c"/>
-            <circle cx="120" cy="48" r="13" fill="url(#pinkBloom)"/>
-            <circle cx="106" cy="70" r="16" fill="url(#pinkBloom)"/>
-            <circle cx="134" cy="72" r="16" fill="url(#pinkBloom)"/>
-            <circle cx="104" cy="98" r="18" fill="url(#pinkBloom)"/>
-            <circle cx="136" cy="100" r="18" fill="url(#pinkBloom)"/>
+            <ellipse cx="120" cy="214" rx="64" ry="13" fill="#5c2128" opacity="0.45"/>
+            <path d="M120 38 C118 102 116 166 115 220" stroke="#47754d" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+            <path d="M116 176 C84 158 60 172 48 198 C78 199 102 190 116 176 Z" fill="#598c60"/>
+            <path d="M118 150 C150 132 174 146 186 174 C156 175 132 166 118 150 Z" fill="#46734c"/>
+            <circle cx="120" cy="44" r="12" fill="url(#pinkBloom)"/>
+            <circle cx="105" cy="66" r="15" fill="url(#pinkBloom)"/>
+            <circle cx="135" cy="68" r="15" fill="url(#pinkBloom)"/>
+            <circle cx="102" cy="96" r="18" fill="url(#pinkBloom)"/>
+            <circle cx="138" cy="98" r="18" fill="url(#pinkBloom)"/>
             <circle cx="120" cy="124" r="19" fill="url(#pinkBloom)"/>
             <circle cx="120" cy="124" r="5" fill="#fff0f5"/>
-            <circle cx="104" cy="98" r="4.5" fill="#fff0f5"/>
-            <circle cx="136" cy="100" r="4.5" fill="#fff0f5"/>
+            <circle cx="102" cy="96" r="4.5" fill="#fff0f5"/>
+            <circle cx="138" cy="98" r="4.5" fill="#fff0f5"/>
+            <circle cx="105" cy="66" r="3.5" fill="#fff0f5"/>
+            <circle cx="135" cy="68" r="3.5" fill="#fff0f5"/>
           </svg>
         `
       }
@@ -867,13 +880,18 @@
     function renderFlower() {
       const item = flowers[flowerIndex];
       const mediaEl = document.getElementById('flowerMedia');
-      mediaEl.innerHTML = `
-        <img
-          src="${item.imageUrl}"
-          alt="${item.name}"
-          onerror="this.outerHTML = \`${item.fallbackSvg.replace(/`/g, '\\`')}\`;"
-        />
-      `;
+      mediaEl.innerHTML = item.artworkSvg;
+
+      if (item.imageUrl) {
+        const img = document.createElement('img');
+        img.src = item.imageUrl;
+        img.alt = item.name;
+        img.style.position = 'relative';
+        img.style.zIndex = '1';
+        img.onerror = () => img.remove();
+        mediaEl.appendChild(img);
+      }
+
       document.getElementById('flowerName').textContent = item.name;
       document.getElementById('flowerCaption').textContent = item.caption;
     }
@@ -911,8 +929,8 @@
         label: 'Song 2',
         title: 'Aphrodite',
         artist: 'The Ridleys',
-        youtubeUrl: '[https://www.youtube.com/watch?v=dQw4w9WgXcQ](https://youtu.be/g3577JpVLZw?si=Jz3w1SvDbtmg_5LF)',
-        embedUrl: '[https://www.youtube.com/embed/dQw4w9WgXcQ](https://youtu.be/g3577JpVLZw?si=Jz3w1SvDbtmg_5LF)'
+        youtubeUrl: 'https://youtu.be/g3577JpVLZw?si=Jz3w1SvDbtmg_5LF',
+        embedUrl: 'https://www.youtube.com/embed/g3577JpVLZw?si=Jz3w1SvDbtmg_5LF'
       }
     ];
 
@@ -937,7 +955,7 @@
       chipsEl.querySelectorAll('.song-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeSongIdx = Number(btn.dataset.songIdx);
-          renderSongView();
+          renderSongView(true);
         });
       });
     }
