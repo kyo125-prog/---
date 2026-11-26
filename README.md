@@ -195,32 +195,48 @@
       color: var(--text-light);
     }
 
-    /* Flowers Screen */
+    /* Realistic Flowers Screen */
     .flower-stage {
-      min-height: 250px;
+      width: 235px;
+      height: 235px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 22px 0 12px;
+      margin: 18px auto 14px;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 16px 34px rgba(54, 11, 18, 0.32);
+      border: 2px solid rgba(255, 244, 245, 0.38);
+      background: #a44d57;
     }
 
+    .flower-stage img,
     .flower-stage svg {
-      width: 190px;
-      height: 190px;
-      filter: drop-shadow(0 12px 22px rgba(58, 12, 19, 0.25));
-      animation: popIn 0.4s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: popIn 0.45s ease;
+    }
+
+    .flower-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 28px rgba(138, 62, 71, 0.45);
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.88); }
+      from { opacity: 0; transform: scale(1.05); }
       to { opacity: 1; transform: scale(1); }
     }
 
     .flower-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .flower-caption {
@@ -232,7 +248,7 @@
 
     /* Circular Nav Arrows */
     .nav-controls {
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       align-items: center;
       gap: 16px;
@@ -260,107 +276,114 @@
       transform: scale(1.08);
     }
 
-    /* Song Screen */
+    /* Song Screen with YouTube Embed & Links */
     .song-showcase {
       position: relative;
-      margin: 34px auto 12px;
+      margin: 26px auto 12px;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 16px;
     }
 
-    .vinyl-disc {
-      position: absolute;
-      left: -34px;
-      width: 155px;
-      height: 155px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at center, #e6b89c 0 18%, #1d1b1e 19% 21%, #2b272d 22% 45%, #19171a 46% 68%, #2a262c 69% 100%);
-      box-shadow: 0 12px 26px rgba(30, 8, 12, 0.35);
-      z-index: 1;
-      transition: transform 0.4s ease;
-    }
-
-    .vinyl-disc.spinning {
-      animation: spinVinyl 6s linear infinite;
-    }
-
-    @keyframes spinVinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .song-card {
-      position: relative;
-      z-index: 2;
+    .yt-embed-wrap {
       width: 100%;
-      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(135deg, #2d3a2e, #546148);
       box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #1a1214;
     }
 
-    .song-banner {
-      padding: 28px 20px;
-      background: linear-gradient(135deg, rgba(25, 36, 26, 0.72), rgba(75, 88, 62, 0.65));
+    .yt-embed-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .song-meta-box {
+      width: 100%;
+      background: rgba(255, 247, 247, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
     }
 
-    .song-pill {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
     .song-title-main {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      color: var(--text-light);
     }
 
     .song-artist {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.88rem;
-      opacity: 0.9;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    .play-toggle {
+    .yt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       margin-top: 4px;
-      width: 54px;
-      height: 38px;
-      border-radius: 10px;
-      border: none;
+    }
+
+    .yt-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
       background: #ff0033;
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 14px rgba(45, 8, 14, 0.28);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .play-toggle:hover {
-      background: #e2002c;
-      transform: scale(1.06);
+    .yt-link-btn:hover {
+      background: #e0002c;
+      transform: translateY(-2px);
     }
 
-    .song-status {
+    .song-switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .song-chip {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 247, 247, 0.12);
+      color: var(--text-light);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      color: var(--cream);
-      opacity: 0.9;
-      min-height: 18px;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .song-chip.active,
+    .song-chip:hover {
+      background: var(--cream);
+      color: var(--bg-rose-dark);
+      font-weight: 600;
     }
 
     /* Love Letter Screen */
@@ -498,36 +521,28 @@
       <h1 class="script-title">A little something for you</h1>
       <p class="subtitle">When secrets are meant to be known</p>
 
-      <!-- Cute Cat with Flowers & Hearts SVG -->
       <svg class="hero-cat" id="heroCat" viewBox="0 0 240 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute white cat">
-        <!-- Left & Right Ears -->
         <path d="M56 98L46 38L102 68Z" fill="#FFF8F8" stroke="#4A2E35" stroke-width="5" stroke-linejoin="round"/>
         <path d="M62 88L55 50L90 70Z" fill="#F6B8C4"/>
         <path d="M184 98L194 38L138 68Z" fill="#FFF8F8" stroke="#4A2E35" stroke-width="5" stroke-linejoin="round"/>
         <path d="M178 88L185 50L150 70Z" fill="#F6B8C4"/>
-        <!-- Head -->
         <ellipse cx="120" cy="118" rx="68" ry="56" fill="#FFF8F8" stroke="#4A2E35" stroke-width="5"/>
-        <!-- Rosy Cheeks -->
         <ellipse cx="73" cy="128" rx="14" ry="8.5" fill="#FF9EB5" opacity="0.8"/>
         <ellipse cx="167" cy="128" rx="14" ry="8.5" fill="#FF9EB5" opacity="0.8"/>
-        <!-- Eyes & Mouth -->
         <circle cx="94" cy="114" r="7" fill="#3C242A"/>
         <circle cx="92" cy="111.5" r="2.2" fill="#FFFFFF"/>
         <circle cx="146" cy="114" r="7" fill="#3C242A"/>
         <circle cx="144" cy="111.5" r="2.2" fill="#FFFFFF"/>
         <path d="M115 123C115 126 125 126 125 123" stroke="#3C242A" stroke-width="3.5" stroke-linecap="round"/>
         <path d="M112 131C115 135 120 135 120 130C120 135 125 135 128 131" stroke="#3C242A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Little Paws -->
         <ellipse cx="86" cy="176" rx="18" ry="13" fill="#FFF8F8" stroke="#4A2E35" stroke-width="5"/>
         <ellipse cx="154" cy="176" rx="18" ry="13" fill="#FFF8F8" stroke="#4A2E35" stroke-width="5"/>
-        <!-- Decorative Flowers & Hearts -->
         <circle cx="48" cy="122" r="7" fill="#FFD166"/>
         <circle cx="41" cy="117" r="6" fill="#FFFDF9"/>
         <circle cx="55" cy="117" r="6" fill="#FFFDF9"/>
         <circle cx="41" cy="127" r="6" fill="#FFFDF9"/>
         <circle cx="55" cy="127" r="6" fill="#FFFDF9"/>
         <circle cx="48" cy="122" r="4.5" fill="#FF9F1C"/>
-
         <path d="M192 94C192 89 199 87 202 91C205 87 212 89 212 94C212 100 202 106 202 106C202 106 192 100 192 94Z" fill="#FF758F"/>
         <path d="M184 146C184 142 189 140 191 143C193 140 198 142 198 146C198 150 191 154 191 154C191 154 184 150 184 146Z" fill="#90E0EF"/>
       </svg>
@@ -541,7 +556,6 @@
       <p class="subtitle">When secrets are meant to be known</p>
 
       <div class="menu-grid">
-        <!-- Flowers Card -->
         <button class="menu-card" id="openFlowersBtn" type="button">
           <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M46 86L70 124L94 86Z" fill="#F8E1E7" stroke="#E5B8C3" stroke-width="2"/>
@@ -558,7 +572,6 @@
           <span>Flowers for you</span>
         </button>
 
-        <!-- Love Letter Card -->
         <button class="menu-card" id="openLetterBtn" type="button">
           <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="24" y="42" width="92" height="60" rx="8" fill="#F7EAE4" stroke="#DFC3B8" stroke-width="2.5"/>
@@ -570,7 +583,6 @@
           <span>My love letter</span>
         </button>
 
-        <!-- Song Card -->
         <button class="menu-card" id="openSongBtn" type="button">
           <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="44" cy="36" r="14" fill="#D8A48F" stroke="#B57F6A" stroke-width="3"/>
@@ -587,9 +599,12 @@
       </div>
     </section>
 
-    <!-- 3. Flowers Screen -->
+    <!-- 3. Realistic Flowers Screen -->
     <section class="screen" id="screen-flowers">
-      <div class="flower-stage" id="flowerStage"></div>
+      <div class="flower-stage">
+        <div id="flowerMedia" style="width:100%;height:100%;"></div>
+        <div class="flower-vignette"></div>
+      </div>
       <div class="flower-name" id="flowerName"></div>
       <p class="flower-caption" id="flowerCaption"></p>
       <div class="nav-controls">
@@ -598,19 +613,36 @@
       </div>
     </section>
 
-    <!-- 4. Song Screen -->
+    <!-- 4. Song Screen (YouTube Links & Player) -->
     <section class="screen" id="screen-song">
       <h2 class="script-title">This song is for you!</h2>
 
       <div class="song-showcase">
-        <div class="vinyl-disc" id="vinylDisc" aria-hidden="true"></div>
-        <div class="song-card">
-          <div class="song-banner">
-            <span class="song-pill">Lyric Video</span>
-            <div class="song-title-main">Libu-Libong Buwan (Uwian)</div>
-            <div class="song-artist">Kyle Raphael</div>
-            <button class="play-toggle" id="playSongBtn" type="button" aria-label="Toggle song preview">▶</button>
-            <div class="song-status" id="songStatus">Tap play for a soft melody</div>
+        <div class="song-switch-row" id="songChips"></div>
+
+        <div class="yt-embed-wrap">
+          <iframe
+            id="ytFrame"
+            src=""
+            title="YouTube song player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="song-meta-box">
+          <div class="song-title-main" id="songTitle"></div>
+          <div class="song-artist" id="songArtist"></div>
+          <div class="yt-actions">
+            <a
+              id="ytWatchLink"
+              class="yt-link-btn"
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ▶ Open on YouTube
+            </a>
           </div>
         </div>
       </div>
@@ -665,7 +697,6 @@
           <path d="M84 106C88 101 94 101 98 106" stroke="#3C242A" stroke-width="4" stroke-linecap="round"/>
           <path d="M122 106C126 101 132 101 136 106" stroke="#3C242A" stroke-width="4" stroke-linecap="round"/>
           <path d="M104 122C107 126 113 126 116 122" stroke="#3C242A" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Pink Heart Hugged by Cat -->
           <path d="M76 144C76 135 89 131 96 139C103 131 116 135 116 144C116 156 96 168 96 168C96 168 76 156 76 144Z" fill="#FF758F" stroke="#4A2E35" stroke-width="4"/>
           <ellipse cx="74" cy="154" rx="14" ry="10" fill="#FFF8F8" stroke="#4A2E35" stroke-width="4.5"/>
           <ellipse cx="136" cy="154" rx="14" ry="10" fill="#FFF8F8" stroke="#4A2E35" stroke-width="4.5"/>
@@ -696,7 +727,7 @@
       ];
 
       const bearSvg = (size, rot) => `
-        <svg class="bg-bear" style="top:${placements ? '' : 0};width:${size}px;height:${size}px;transform:rotate(${rot}deg);" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="bg-bear" style="top:0;left:0;width:${size}px;height:${size}px;transform:rotate(${rot}deg);" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="34" cy="28" r="14" fill="#9A454F"/>
           <circle cx="86" cy="28" r="14" fill="#9A454F"/>
           <circle cx="34" cy="28" r="7" fill="#B55C67" opacity="0.65"/>
@@ -714,7 +745,7 @@
       `;
 
       container.innerHTML = placements
-        .map((p) => bearSvg(p.size, p.rot).replace('style="', `style="top:${p.top};left:${p.left};`))
+        .map((p) => bearSvg(p.size, p.rot).replace('top:0;left:0;', `top:${p.top};left:${p.left};`))
         .join('');
     })();
 
@@ -728,55 +759,105 @@
     document.getElementById('tapHereBtn').addEventListener('click', () => showScreen('screen-menu'));
     document.getElementById('heroCat').addEventListener('click', () => showScreen('screen-menu'));
 
-    // 3. Flowers Carousel Data & Logic
+    // 3. Realistic Flowers Carousel Data & Logic
+    // Replace `imageUrl` with your own photo paths (e.g., './tulips.jpg') if hosting locally.
     const flowers = [
       {
         name: 'Tulips',
         caption: 'These white tulips make me think of your genuine soul',
-        svg: `
-          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M90 88V154" stroke="#52796F" stroke-width="5" stroke-linecap="round"/>
-            <path d="M65 96V154" stroke="#52796F" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M115 96V154" stroke="#52796F" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M90 132C70 124 58 134 54 148C68 148 82 142 90 132Z" fill="#74A57F"/>
-            <path d="M90 132C110 124 122 134 126 148C112 148 98 142 90 132Z" fill="#74A57F"/>
-            <path d="M76 88C74 68 82 54 90 48C98 54 106 68 104 88C96 94 84 94 76 88Z" fill="#FFFDF9" stroke="#E8D8D8" stroke-width="2"/>
-            <path d="M52 94C50 76 58 64 65 58C72 64 78 76 76 94C69 99 59 99 52 94Z" fill="#FFF9F8" stroke="#E8D8D8" stroke-width="2"/>
-            <path d="M104 94C102 76 110 64 117 58C124 64 130 76 128 94C121 99 111 99 104 94Z" fill="#FFF9F8" stroke="#E8D8D8" stroke-width="2"/>
+        imageUrl: 'image_generation_content/5698951675269545070',
+        fallbackSvg: `
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="tulipBg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#c96d77"/>
+                <stop offset="100%" stop-color="#8c3d46"/>
+              </radialGradient>
+              <linearGradient id="whitePetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="65%" stop-color="#f7ecee"/>
+                <stop offset="100%" stop-color="#dec4c9"/>
+              </linearGradient>
+              <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3f6b47"/>
+                <stop offset="50%" stop-color="#68996e"/>
+                <stop offset="100%" stop-color="#2e5235"/>
+              </linearGradient>
+            </defs>
+            <rect width="240" height="240" fill="url(#tulipBg)"/>
+            <path d="M120 115 C118 160 116 195 114 235" stroke="url(#stemGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M82 126 C86 168 92 200 96 235" stroke="url(#stemGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M158 124 C150 166 140 200 134 235" stroke="url(#stemGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M116 185 C86 165 62 175 48 205 C78 205 102 198 116 185 Z" fill="#54825b"/>
+            <path d="M120 175 C152 155 178 166 192 196 C162 196 136 188 120 175 Z" fill="#46704d"/>
+            <path d="M120 52 C142 66 150 96 138 120 C126 126 114 126 102 120 C90 96 98 66 120 52 Z" fill="url(#whitePetal)"/>
+            <path d="M120 52 C128 74 128 100 120 122 C112 100 112 74 120 52 Z" fill="#fffefe" opacity="0.85"/>
+            <path d="M82 68 C100 80 106 104 96 126 C85 131 74 130 64 124 C56 102 64 78 82 68 Z" fill="url(#whitePetal)"/>
+            <path d="M158 66 C176 78 182 102 172 124 C161 129 150 128 140 122 C132 100 140 76 158 66 Z" fill="url(#whitePetal)"/>
           </svg>
         `
       },
       {
         name: 'Roses',
         caption: 'Red roses show how deeply I love you',
-        svg: `
-          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M90 92V156" stroke="#386641" stroke-width="5" stroke-linecap="round"/>
-            <path d="M64 100V156" stroke="#386641" stroke-width="4" stroke-linecap="round"/>
-            <path d="M116 100V156" stroke="#386641" stroke-width="4" stroke-linecap="round"/>
-            <ellipse cx="68" cy="128" rx="16" ry="8" transform="rotate(-22 68 128)" fill="#588157"/>
-            <ellipse cx="112" cy="128" rx="16" ry="8" transform="rotate(22 112 128)" fill="#588157"/>
-            <circle cx="90" cy="72" r="25" fill="#B5172D"/>
-            <path d="M74 68C80 58 100 58 106 68C108 80 98 88 90 88C82 88 72 80 74 68Z" fill="#D90429"/>
-            <circle cx="62" cy="84" r="18" fill="#9B1124"/>
-            <circle cx="118" cy="84" r="18" fill="#9B1124"/>
+        imageUrl: 'image_generation_content/16335574804206881734',
+        fallbackSvg: `
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="roseBg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#c96d77"/>
+                <stop offset="100%" stop-color="#8c3d46"/>
+              </radialGradient>
+              <radialGradient id="crimsonPetal" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff2e4c"/>
+                <stop offset="55%" stop-color="#b80f28"/>
+                <stop offset="100%" stop-color="#610412"/>
+              </radialGradient>
+            </defs>
+            <rect width="240" height="240" fill="url(#roseBg)"/>
+            <path d="M120 120 L118 235" stroke="#365c3b" stroke-width="7" stroke-linecap="round"/>
+            <path d="M84 132 L92 235" stroke="#2d4f31" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M156 130 L146 235" stroke="#2d4f31" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="86" cy="176" rx="24" ry="11" transform="rotate(-24 86 176)" fill="#4b7851"/>
+            <ellipse cx="154" cy="174" rx="24" ry="11" transform="rotate(24 154 174)" fill="#3f6644"/>
+            <circle cx="120" cy="94" r="38" fill="url(#crimsonPetal)"/>
+            <circle cx="84" cy="112" r="28" fill="url(#crimsonPetal)"/>
+            <circle cx="156" cy="110" r="28" fill="url(#crimsonPetal)"/>
+            <path d="M102 86 C112 72 128 72 138 86 C142 102 130 114 120 114 C110 114 98 102 102 86 Z" fill="#d91633"/>
+            <path d="M111 88 C117 80 123 80 129 88 C130 98 124 104 120 104 C116 104 110 98 111 88 Z" fill="#850719"/>
           </svg>
         `
       },
       {
         name: 'Delphiniums',
         caption: 'Delphiniums match your bright, unforgettable energy. Just a little reminder of how much you mean to me',
-        svg: `
-          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M90 36V156" stroke="#4F772D" stroke-width="5" stroke-linecap="round"/>
-            <path d="M90 132C70 124 58 134 54 148C68 148 82 142 90 132Z" fill="#74A57F"/>
-            <path d="M90 120C110 112 122 122 126 136C112 136 98 130 90 120Z" fill="#74A57F"/>
-            <circle cx="90" cy="42" r="9" fill="#FF4D8D"/>
-            <circle cx="80" cy="58" r="11" fill="#FF3377"/>
-            <circle cx="100" cy="60" r="11" fill="#FF5C93"/>
-            <circle cx="78" cy="78" r="12" fill="#FF2A6D"/>
-            <circle cx="102" cy="80" r="12" fill="#FF4785"/>
-            <circle cx="90" cy="96" r="12" fill="#E61E5C"/>
+        imageUrl: 'image_generation_content/4679025901075235963',
+        fallbackSvg: `
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="delphBg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#c96d77"/>
+                <stop offset="100%" stop-color="#8c3d46"/>
+              </radialGradient>
+              <radialGradient id="pinkBloom" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff85b3"/>
+                <stop offset="65%" stop-color="#e62e73"/>
+                <stop offset="100%" stop-color="#991144"/>
+              </radialGradient>
+            </defs>
+            <rect width="240" height="240" fill="url(#delphBg)"/>
+            <path d="M120 42 C118 105 116 170 115 235" stroke="#47734c" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M116 176 C86 160 64 172 52 198 C80 198 102 190 116 176 Z" fill="#598a5f"/>
+            <path d="M118 152 C148 136 170 148 182 174 C154 174 132 166 118 152 Z" fill="#47734c"/>
+            <circle cx="120" cy="48" r="13" fill="url(#pinkBloom)"/>
+            <circle cx="106" cy="70" r="16" fill="url(#pinkBloom)"/>
+            <circle cx="134" cy="72" r="16" fill="url(#pinkBloom)"/>
+            <circle cx="104" cy="98" r="18" fill="url(#pinkBloom)"/>
+            <circle cx="136" cy="100" r="18" fill="url(#pinkBloom)"/>
+            <circle cx="120" cy="124" r="19" fill="url(#pinkBloom)"/>
+            <circle cx="120" cy="124" r="5" fill="#fff0f5"/>
+            <circle cx="104" cy="98" r="4.5" fill="#fff0f5"/>
+            <circle cx="136" cy="100" r="4.5" fill="#fff0f5"/>
           </svg>
         `
       }
@@ -785,7 +866,14 @@
     let flowerIndex = 0;
     function renderFlower() {
       const item = flowers[flowerIndex];
-      document.getElementById('flowerStage').innerHTML = item.svg;
+      const mediaEl = document.getElementById('flowerMedia');
+      mediaEl.innerHTML = `
+        <img
+          src="${item.imageUrl}"
+          alt="${item.name}"
+          onerror="this.outerHTML = \`${item.fallbackSvg.replace(/`/g, '\\`')}\`;"
+        />
+      `;
       document.getElementById('flowerName').textContent = item.name;
       document.getElementById('flowerCaption').textContent = item.caption;
     }
@@ -810,62 +898,68 @@
       renderFlower();
     });
 
-    // 4. Song Screen (Web Audio soft gentle chime preview + vinyl animation)
-    let audioCtx = null;
-    let melodyTimer = null;
-    let isPlaying = false;
-    const notes = [392.0, 440.0, 523.25, 659.25, 587.33, 523.25];
+    // 4. Song Screen — YouTube Links & Embed Player
+    const songs = [
+      {
+        label: 'Song 1',
+        title: 'Libu-Libong Buwan (Uwian)',
+        artist: 'Kyle Raphael',
+        youtubeUrl: 'https://www.youtube.com/results?search_query=Libu-Libong+Buwan+Uwian+Kyle+Raphael',
+        embedUrl: 'https://www.youtube.com/embed?listType=search&list=Libu-Libong+Buwan+Uwian+Kyle+Raphael'
+      },
+      {
+        label: 'Song 2',
+        title: 'Aphrodite',
+        artist: 'The Ridleys',
+        youtubeUrl: '[https://www.youtube.com/watch?v=dQw4w9WgXcQ](https://youtu.be/g3577JpVLZw?si=Jz3w1SvDbtmg_5LF)',
+        embedUrl: '[https://www.youtube.com/embed/dQw4w9WgXcQ](https://youtu.be/g3577JpVLZw?si=Jz3w1SvDbtmg_5LF)'
+      }
+    ];
 
-    function stopMelody() {
-      isPlaying = false;
-      clearInterval(melodyTimer);
-      melodyTimer = null;
-      document.getElementById('vinylDisc').classList.remove('spinning');
-      document.getElementById('playSongBtn').textContent = '▶';
-      document.getElementById('songStatus').textContent = 'Tap play for a soft melody';
+    let activeSongIdx = 0;
+
+    function renderSongChips() {
+      const chipsEl = document.getElementById('songChips');
+      chipsEl.innerHTML = songs
+        .map(
+          (s, idx) => `
+          <button
+            type="button"
+            class="song-chip ${idx === activeSongIdx ? 'active' : ''}"
+            data-song-idx="${idx}"
+          >
+            ${s.label}
+          </button>
+        `
+        )
+        .join('');
+
+      chipsEl.querySelectorAll('.song-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSongIdx = Number(btn.dataset.songIdx);
+          renderSongView();
+        });
+      });
     }
 
-    function playNote(freq) {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.9);
+    function renderSongView(loadIframe = true) {
+      const song = songs[activeSongIdx];
+      document.getElementById('songTitle').textContent = song.title;
+      document.getElementById('songArtist').textContent = song.artist;
+      document.getElementById('ytWatchLink').href = song.youtubeUrl;
+
+      const iframe = document.getElementById('ytFrame');
+      iframe.src = loadIframe ? song.embedUrl : '';
+      renderSongChips();
     }
 
-    document.getElementById('playSongBtn').addEventListener('click', () => {
-      if (isPlaying) {
-        stopMelody();
-        return;
-      }
-      isPlaying = true;
-      let idx = 0;
-      document.getElementById('vinylDisc').classList.add('spinning');
-      document.getElementById('playSongBtn').textContent = '❚❚';
-      document.getElementById('songStatus').textContent = 'Playing gentle preview...';
-      playNote(notes[idx % notes.length]);
-      idx += 1;
-      melodyTimer = setInterval(() => {
-        playNote(notes[idx % notes.length]);
-        idx += 1;
-      }, 750);
+    document.getElementById('openSongBtn').addEventListener('click', () => {
+      renderSongView(true);
+      showScreen('screen-song');
     });
 
-    document.getElementById('openSongBtn').addEventListener('click', () => showScreen('screen-song'));
     document.getElementById('songBackBtn').addEventListener('click', () => {
-      stopMelody();
+      document.getElementById('ytFrame').src = '';
       showScreen('screen-menu');
     });
 
